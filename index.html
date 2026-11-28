@@ -10,11 +10,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -250,21 +253,6 @@
             line-height: 1.8;
         }
 
-        /* WHATSAPP */
-
-        .whatsapp {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background: #25d366;
-            color: white;
-            padding: 15px 22px;
-            border-radius: 40px;
-            font-weight: 600;
-            box-shadow: 0 5px 15px #0002;
-            z-index: 10;
-        }
-
         /* FOOTER */
 
         footer {
@@ -278,7 +266,6 @@
         /* TELEFON UYUMLULUĞU */
 
         @media (max-width: 900px) {
-
             header {
                 flex-direction: column;
                 gap: 20px;
@@ -301,11 +288,9 @@
             .hero h1 {
                 font-size: 42px;
             }
-
         }
 
         @media (max-width: 550px) {
-
             .top-bar {
                 justify-content: center;
             }
@@ -364,35 +349,7 @@
             .bottom-section {
                 grid-template-columns: 1fr;
             }
-
         }
-/* KAYAN YAZI ANİMASYONU */
-.top-bar {
-    overflow: hidden;
-    white-space: nowrap;
-    display: block;
-}
-
-.top-bar span:first-child {
-    display: inline-block;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: kayanYazi 12s linear infinite;
-}
-
-.top-bar span:last-child {
-    display: none;
-}
-
-@keyframes kayanYazi {
-    0% {
-        transform: translateX(-50%);
-    }
-    100% {
-        transform: translateX(-150%);
-    }
-}
     </style>
 </head>
 
@@ -404,7 +361,6 @@
     </div>
 
     <header>
-
         <div class="logo">
             Ayfa Örgü
             <span>El Emeği, Sevgiyle Örüldü 💜</span>
@@ -417,13 +373,10 @@
             <a href="#hakkimizda">Hakkımızda</a>
             <a href="#iletisim">İletişim</a>
         </nav>
-
     </header>
 
     <section class="hero">
-
         <div class="hero-content">
-
             <h1>Ayfa Örgü</h1>
 
             <p>
@@ -434,9 +387,7 @@
             <a href="#urunler" class="button">
                 Alışverişe Başla →
             </a>
-
         </div>
-
     </section>
 
     <section class="categories" id="kategoriler">
@@ -473,7 +424,6 @@
             </div>
 
         </div>
-
     </section>
 
     <section class="products" id="urunler">
@@ -485,11 +435,8 @@
         <div class="product-container">
 
             <div class="product">
-
                 <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80">
-
                 <h3>Triko Atkı</h3>
-
                 <p class="price">₺349,00</p>
 
                 <a class="order-button"
@@ -497,15 +444,11 @@
                    target="_blank">
                     🛒 Sipariş Ver
                 </a>
-
             </div>
 
             <div class="product">
-
                 <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80">
-
                 <h3>Örgü Çanta</h3>
-
                 <p class="price">₺499,00</p>
 
                 <a class="order-button"
@@ -513,15 +456,11 @@
                    target="_blank">
                     🛒 Sipariş Ver
                 </a>
-
             </div>
 
             <div class="product">
-
                 <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=600&q=80">
-
                 <h3>Bebek Patikleri</h3>
-
                 <p class="price">₺249,00</p>
 
                 <a class="order-button"
@@ -529,15 +468,11 @@
                    target="_blank">
                     🛒 Sipariş Ver
                 </a>
-
             </div>
 
             <div class="product">
-
                 <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80">
-
                 <h3>Örgü Hırka</h3>
-
                 <p class="price">₺599,00</p>
 
                 <a class="order-button"
@@ -545,17 +480,14 @@
                    target="_blank">
                     🛒 Sipariş Ver
                 </a>
-
             </div>
 
         </div>
-
     </section>
 
     <section class="bottom-section">
 
         <div class="box" id="hakkimizda">
-
             <h2>💜 Hakkımızda</h2>
 
             <p>
@@ -564,11 +496,9 @@
                 Amacımız, el emeğinin değerini
                 sizlerle buluşturmak.
             </p>
-
         </div>
 
         <div class="box" id="iletisim">
-
             <h2>✉ Bizimle İletişime Geçin</h2>
 
             <p>
@@ -576,36 +506,26 @@
                 sipariş vermek veya özel tasarım
                 taleplerinizi iletmek için bize ulaşabilirsiniz.
             </p>
-
-            <br>
-
-            <a href="https://wa.me/905XXXXXXXXX"
-               class="button"
-               target="_blank">
-                WhatsApp'tan Yazın
-            </a>
-
         </div>
 
     </section>
 
-    <a href="https://wa.me/905XXXXXXXXX"
-       class="whatsapp"
-       target="_blank">
-        💬 WhatsApp
-    </a>
-
     <footer>
-
-        <p>
-            © 2026 Ayfa Örgü. Tüm hakları saklıdır.
-        </p>
-
-        <p>
-            El Emeği, Sevgiyle Örüldü 💜
-        </p>
-
+        <p>© 2026 Ayfa Örgü. Tüm hakları saklıdır.</p>
+        <p>El Emeği, Sevgiyle Örüldü 💜</p>
     </footer>
+
+    <script>
+        // Sayfa her açıldığında en üstten başlasın.
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        window.addEventListener('pageshow', function () {
+            window.scrollTo(0, 0);
+        });
+    </script>
 
 </body>
 </html>
+
