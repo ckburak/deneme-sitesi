@@ -375,6 +375,9 @@
 
 .top-bar span:first-child {
     display: inline-block;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
     animation: kayanYazi 12s linear infinite;
 }
 
@@ -384,10 +387,10 @@
 
 @keyframes kayanYazi {
     0% {
-        transform: translateX(100vw);
+        transform: translateX(-50%);
     }
     100% {
-        transform: translateX(-100%);
+        transform: translateX(-150%);
     }
 }
     </style>
