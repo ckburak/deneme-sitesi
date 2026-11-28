@@ -1,13 +1,585 @@
-<html>
-    <head>
-        <title>benim sitem</title>
-        <style>
-    body{font-family: arial; text-align: center; background-color: lightcoral;}
-            button{background-color: red; color: white; padding: 20px; border-radius: 6px;}
-        </style>
-    </head>
-    <body>
-        <h1>MERHABA DÜNYA</h1>
-        <button>tıkla beni</button>
-    </body>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ayfa Örgü | El Emeği Ürünler</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffaf5;
+            color: #42251d;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ÜST BİLGİ */
+
+        .top-bar {
+            background: #f1e3d8;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        /* HEADER */
+
+        header {
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fffaf5;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #713d2e;
+            font-weight: bold;
+        }
+
+        .logo span {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            text-align: center;
+            font-weight: normal;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a65d72;
+        }
+
+        /* ANA BANNER */
+
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(90deg, rgba(245,224,211,.95), rgba(245,224,211,.25)),
+                url("https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+        }
+
+        .hero-content {
+            max-width: 500px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 58px;
+            color: #713d2e;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #92536a;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #713d2e;
+            transform: translateY(-3px);
+        }
+
+        /* GENEL BAŞLIKLAR */
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin: 50px 0 30px;
+            color: #713d2e;
+        }
+
+        /* KATEGORİLER */
+
+        .categories {
+            padding: 0 5%;
+        }
+
+        .category-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .category {
+            background: #f3e4da;
+            border-radius: 14px;
+            overflow: hidden;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        .category img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .category h3 {
+            padding: 13px 5px;
+            font-size: 15px;
+        }
+
+        /* ÜRÜNLER */
+
+        .products {
+            padding: 0 5%;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            border: 1px solid #eadbd1;
+            border-radius: 14px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 18px;
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(90, 50, 35, 0.12);
+        }
+
+        .product img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .product h3 {
+            margin: 12px 0 5px;
+            font-size: 17px;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: 600;
+            color: #92536a;
+            margin-bottom: 12px;
+        }
+
+        .order-button {
+            background: #92536a;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 8px;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .order-button:hover {
+            background: #713d2e;
+        }
+
+        /* ALT BÖLÜMLER */
+
+        .bottom-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            padding: 50px 5%;
+        }
+
+        .box {
+            background: #f5e9e0;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .box h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 15px;
+        }
+
+        .box p {
+            line-height: 1.8;
+        }
+
+        /* WHATSAPP */
+
+        .whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25d366;
+            color: white;
+            padding: 15px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px #0002;
+            z-index: 10;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #754656;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* TELEFON UYUMLULUĞU */
+
+        @media (max-width: 900px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .category-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .top-bar {
+                justify-content: center;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 330px;
+                padding: 30px 6%;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .category-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .product img {
+                height: 150px;
+            }
+
+            .product h3 {
+                font-size: 14px;
+            }
+
+            .price {
+                font-size: 16px;
+            }
+
+            .order-button {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .bottom-section {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <span>🧶 El Emeği, Sevgiyle Örüldü</span>
+        <span>Ayfa Örgü'ye Hoş Geldiniz</span>
+    </div>
+
+    <header>
+
+        <div class="logo">
+            Ayfa Örgü
+            <span>El Emeği, Sevgiyle Örüldü 💜</span>
+        </div>
+
+        <nav>
+            <a href="#">Ana Sayfa</a>
+            <a href="#kategoriler">Kategoriler</a>
+            <a href="#urunler">Ürünler</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Ayfa Örgü</h1>
+
+            <p>
+                Özgün Tasarımlar,<br>
+                El Emeği Ürünler
+            </p>
+
+            <a href="#urunler" class="button">
+                Alışverişe Başla →
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="categories" id="kategoriler">
+
+        <h2 class="section-title">
+            Ürün Kategorilerimiz
+        </h2>
+
+        <div class="category-container">
+
+            <div class="category">
+                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80">
+                <h3>Şal & Atkı</h3>
+            </div>
+
+            <div class="category">
+                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80">
+                <h3>Çanta</h3>
+            </div>
+
+            <div class="category">
+                <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=600&q=80">
+                <h3>Bebek Ürünleri</h3>
+            </div>
+
+            <div class="category">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80">
+                <h3>Ev Dekorasyonu</h3>
+            </div>
+
+            <div class="category">
+                <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80">
+                <h3>Hırka & Kazak</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="products" id="urunler">
+
+        <h2 class="section-title">
+            Öne Çıkan Ürünler
+        </h2>
+
+        <div class="product-container">
+
+            <div class="product">
+
+                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80">
+
+                <h3>Triko Atkı</h3>
+
+                <p class="price">₺349,00</p>
+
+                <a class="order-button"
+                   href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20Triko%20Atk%C4%B1%20sipari%C5%9Fi%20vermek%20istiyorum."
+                   target="_blank">
+                    🛒 Sipariş Ver
+                </a>
+
+            </div>
+
+            <div class="product">
+
+                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80">
+
+                <h3>Örgü Çanta</h3>
+
+                <p class="price">₺499,00</p>
+
+                <a class="order-button"
+                   href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%96rg%C3%BC%20%C3%87anta%20sipari%C5%9Fi%20vermek%20istiyorum."
+                   target="_blank">
+                    🛒 Sipariş Ver
+                </a>
+
+            </div>
+
+            <div class="product">
+
+                <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=600&q=80">
+
+                <h3>Bebek Patikleri</h3>
+
+                <p class="price">₺249,00</p>
+
+                <a class="order-button"
+                   href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20Bebek%20Patikleri%20sipari%C5%9Fi%20vermek%20istiyorum."
+                   target="_blank">
+                    🛒 Sipariş Ver
+                </a>
+
+            </div>
+
+            <div class="product">
+
+                <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80">
+
+                <h3>Örgü Hırka</h3>
+
+                <p class="price">₺599,00</p>
+
+                <a class="order-button"
+                   href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%96rg%C3%BC%20H%C4%B1rka%20sipari%C5%9Fi%20vermek%20istiyorum."
+                   target="_blank">
+                    🛒 Sipariş Ver
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="bottom-section">
+
+        <div class="box" id="hakkimizda">
+
+            <h2>💜 Hakkımızda</h2>
+
+            <p>
+                Ayfa Örgü olarak her ürünümüzü sevgiyle,
+                özenle ve el emeğiyle hazırlıyoruz.
+                Amacımız, el emeğinin değerini
+                sizlerle buluşturmak.
+            </p>
+
+        </div>
+
+        <div class="box" id="iletisim">
+
+            <h2>✉ Bizimle İletişime Geçin</h2>
+
+            <p>
+                Ürünlerimiz hakkında bilgi almak,
+                sipariş vermek veya özel tasarım
+                taleplerinizi iletmek için bize ulaşabilirsiniz.
+            </p>
+
+            <br>
+
+            <a href="https://wa.me/905XXXXXXXXX"
+               class="button"
+               target="_blank">
+                WhatsApp'tan Yazın
+            </a>
+
+        </div>
+
+    </section>
+
+    <a href="https://wa.me/905XXXXXXXXX"
+       class="whatsapp"
+       target="_blank">
+        💬 WhatsApp
+    </a>
+
+    <footer>
+
+        <p>
+            © 2026 Ayfa Örgü. Tüm hakları saklıdır.
+        </p>
+
+        <p>
+            El Emeği, Sevgiyle Örüldü 💜
+        </p>
+
+    </footer>
+
+</body>
 </html>
