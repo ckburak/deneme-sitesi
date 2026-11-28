@@ -366,7 +366,30 @@
             }
 
         }
+/* KAYAN YAZI ANİMASYONU */
+.top-bar {
+    overflow: hidden;
+    white-space: nowrap;
+    display: block;
+}
 
+.top-bar span:first-child {
+    display: inline-block;
+    animation: kayanYazi 12s linear infinite;
+}
+
+.top-bar span:last-child {
+    display: none;
+}
+
+@keyframes kayanYazi {
+    0% {
+        transform: translateX(100vw);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
     </style>
 </head>
 
